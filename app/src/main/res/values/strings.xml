@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Secret AI Keyboard</string>
+    <string name="keyboard_name">Secret AI Keyboard</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="enrai_api_settings">Pengaturan Enrai API</string>
+    <string name="keyboard_settings">Pengaturan Keyboard</string>
+    <string name="floating_settings">Pengaturan Floating</string>
+    <string name="privacy_policy">Kebijakan Privasi</string>
+    <string name="compatibility_test">Compatibility Test</string>
+    <string name="dashboard_subtitle">Keyboard AI rahasia dengan asisten Enrai</string>
+
+    <!-- Dashboard -->
+    <string name="status_keyboard">Keyboard</string>
+    <string name="status_enrai">Enrai</string>
+    <string name="status_floating">Floating Assistant</string>
+    <string name="status_model">Model aktif</string>
+    <string name="btn_open_settings">Pengaturan</string>
+    <string name="btn_test_connection">Test Koneksi</string>
+    <string name="btn_open_compatibility">Compatibility Test</string>
+    <string name="btn_enable_keyboard">Aktifkan Keyboard</string>
+    <string name="btn_open_api_settings">Enrai API</string>
+    <string name="btn_open_floating">Floating Assistant</string>
+    <string name="btn_open_privacy">Kebijakan Privasi</string>
+    <string name="status_active">Aktif</string>
+    <string name="status_inactive">Nonaktif</string>
+    <string name="status_not_configured">Belum dikonfigurasi</string>
+    <string name="status_no_model">Belum ada model</string>
+    <string name="status_connected">Terhubung</string>
+    <string name="status_failed">Gagal</string>
+    <string name="status_testing">Menguji…</string>
+    <string name="action_enable">Aktifkan</string>
+    <string name="action_disable">Nonaktifkan</string>
+    <string name="action_export">Ekspor</string>
+
+    <!-- API settings -->
+    <string name="api_key_label">Enrai API Key</string>
+    <string name="api_key_hint">sk-enrai-…</string>
+    <string name="btn_show">Tampilkan</string>
+    <string name="btn_hide">Sembunyikan</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="btn_test">Test Koneksi</string>
+    <string name="model_label">Model aktif</string>
+    <string name="model_loading">Memuat model…</string>
+    <string name="model_empty">Belum ada model. Ketuk \"Muat Model\".</string>
+    <string name="btn_refresh_models">Muat Model</string>
+    <string name="status_api_ok">API valid</string>
+    <string name="status_api_bad">API tidak valid</string>
+    <string name="msg_key_saved">API key tersimpan</string>
+    <string name="msg_key_deleted">API key dihapus</string>
+    <string name="msg_enter_key">Masukkan API key terlebih dahulu</string>
+    <string name="msg_models_loaded">Model dimuat</string>
+    <string name="msg_models_failed">Gagal memuat model</string>
+    <string name="api_key_secure_hint">Disimpan terenkripsi dengan Android Keystore.</string>
+
+    <!-- Keyboard settings -->
+    <string name="height_label">Tinggi keyboard</string>
+    <string name="key_size_label">Ukuran tombol</string>
+    <string name="sound_label">Suara tombol</string>
+    <string name="vibration_label">Getaran</string>
+    <string name="theme_label">Tema</string>
+    <string name="theme_dark">Dark Modern</string>
+    <string name="language_label">Bahasa</string>
+    <string name="language_id">Bahasa Indonesia</string>
+    <string name="language_en">English</string>
+    <string name="suggestions_label">Saran kata</string>
+    <string name="autocorrect_label">Autocorrect</string>
+    <string name="gesture_label">Gesture A + I</string>
+    <string name="gesture_timeout_label">Batas waktu gesture (ms)</string>
+    <string name="height_value_small">Kompak</string>
+    <string name="height_value_medium">Normal</string>
+    <string name="height_value_large">Tinggi</string>
+
+    <!-- Floating settings -->
+    <string name="enable_floating">Aktifkan Floating Assistant</string>
+    <string name="overlay_permission">Izin Overlay</string>
+    <string name="btn_grant_overlay">Beri Izin</string>
+    <string name="bubble_size">Ukuran bubble</string>
+    <string name="bubble_opacity">Opasitas bubble</string>
+    <string name="bubble_position">Posisi default</string>
+    <string name="bubble_side_left">Kiri</string>
+    <string name="bubble_side_right">Kanan</string>
+    <string name="auto_start">Mulai otomatis saat boot</string>
+    <string name="notif_pref">Preferensi notifikasi</string>
+    <string name="floating_running">Berjalan</string>
+    <string name="floating_stopped">Berhenti</string>
+    <string name="overlay_granted">Izin diberikan</string>
+    <string name="overlay_missing">Izin belum diberikan</string>
+    <string name="overlay_explain">Floating Assistant membutuhkan izin menampilkan di atas aplikasi lain. Izin diminta hanya setelah Anda menekan tombol.</string>
+    <string name="snap_edges">Tempel ke tepi layar</string>
+    <string name="snap_edges_desc">Saat dilepas dekat tepi, bubble otomatis menempel rapi ke kiri atau kanan.</string>
+    <string name="haptics_enabled">Getaran saat menggeser</string>
+    <string name="floating_behavior">Perilaku bubble</string>
+    <string name="bubble_size_small">Kecil</string>
+    <string name="bubble_size_normal">Normal</string>
+    <string name="bubble_size_large">Besar</string>
+    <string name="floating_service_required">Izin overlay diperlukan untuk menjalankan asisten melayang.</string>
+    <string name="floating_blocked_edges">Posisi aman dipulihkan</string>
+
+    <!-- Compatibility -->
+    <string name="test_keyboard">Uji Keyboard</string>
+    <string name="test_overlay">Uji Overlay</string>
+    <string name="test_ceb">Uji CEB</string>
+    <string name="history">Riwayat Pengujian</string>
+    <string name="export_report">Ekspor Laporan</string>
+    <string name="status_allowed">ALLOWED</string>
+    <string name="status_blocked">BLOCKED</string>
+    <string name="status_not_tested">NOT TESTED</string>
+    <string name="status_inconclusive">INCONCLUSIVE</string>
+    <string name="compat_intro">Pengujian kompatibilitas transparan terhadap aplikasi target. Tidak ada upaya untuk menembus proteksi ujian.</string>
+    <string name="compat_history_empty">Belum ada riwayat pengujian.</string>
+    <string name="compat_exported">Laporan dibagikan</string>
+    <string name="compat_ceb_manual_hint">Jalankan pengujian manual pada sesi percobaan resmi CEB, lalu catat hasilnya.</string>
+
+    <!-- AI panel -->
+    <string name="ai_title">Secret AI</string>
+    <string name="ai_status_live">live</string>
+    <string name="ai_status_delayed">delayed</string>
+    <string name="ai_hint">Tanya apa saja…</string>
+    <string name="ai_send">Kirim</string>
+    <string name="ai_copy">Salin</string>
+    <string name="ai_clear">Bersihkan</string>
+    <string name="ai_close">Tutup</string>
+    <string name="ai_loading">Memikirkan…</string>
+    <string name="ai_error_generic">Terjadi kesalahan</string>
+    <string name="ai_error_no_key">API key belum diatur. Buka Pengaturan &gt; Enrai API.</string>
+    <string name="ai_error_disabled">AI dinonaktifkan untuk kolom ini.</string>
+    <string name="ai_copied">Tersalin</string>
+    <string name="ai_cleared">Percakapan dibersihkan</string>
+    <string name="ai_stopped">Permintaan dihentikan</string>
+    <string name="ai_placeholder_greeting">Halo! Saya Secret AI. Tanyakan apa saja.</string>
+
+    <!-- Network / errors -->
+    <string name="err_no_internet">Tidak ada koneksi internet.</string>
+    <string name="err_dns">Tidak dapat terhubung. Periksa jaringan Anda.</string>
+    <string name="err_timeout">Waktu permintaan habis.</string>
+    <string name="err_http_400">Permintaan tidak valid (400).</string>
+    <string name="err_http_401">API key tidak valid (401).</string>
+    <string name="err_http_403">Akses ditolak (403).</string>
+    <string name="err_http_404">Sumber tidak ditemukan (404).</string>
+    <string name="err_http_429">Terlalu banyak permintaan (429).</string>
+    <string name="err_http_500">Kesalahan server (500).</string>
+    <string name="err_invalid_json">Respons tidak valid.</string>
+    <string name="err_empty_response">Respons kosong.</string>
+    <string name="err_unknown_model">Model tidak tersedia.</string>
+    <string name="err_generic">Terjadi kesalahan.</string>
+
+    <!-- Privacy -->
+    <string name="privacy_title">Kebijakan Privasi</string>
+    <string name="privacy_body">Secret AI Keyboard memproses data seminimal mungkin.\n\nYang diproses:\n• Teks yang Anda ketik langsung pada panel AI atau yang secara eksplisit Anda kirim.\n• API key Anda, disimpan terenkripsi dengan Android Keystore pada perangkat.\n\nYang tidak dikumpulkan:\n• Riwayat pengetikan di aplikasi lain.\n• Password, PIN, atau input sensitif.\n• Screenshot atau isi layar.\n• Data clipboard tanpa tindakan Anda.\n\nData dikirim ke Enrai (enrai.web.id) hanya saat Anda mengirim pertanyaan pada panel AI. Tidak ada server lain yang menerima data Anda. Anda dapat menghapus API key kapan saja pada halaman Enrai API.</string>
+
+    <!-- General -->
+    <string name="ok">OK</string>
+    <string name="cancel">Batal</string>
+    <string name="retry">Coba Lagi</string>
+    <string name="error">Error</string>
+    <string name="warning">Peringatan</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="not_available">Tidak tersedia</string>
+    <string name="loading">Memuat…</string>
+
+    <!-- Floating service -->
+    <string name="float_panel_hint">Tanya apa saja…</string>
+    <string name="float_send">Kirim</string>
+    <string name="float_minimize">Minimalkan</string>
+    <string name="float_close">Tutup</string>
+    <string name="float_copy">Salin</string>
+    <string name="float_clear">Bersihkan</string>
+    <string name="float_running_notif">Asisten AI berjalan</string>
+    <string name="notif_channel_name">Floating Assistant</string>
+    <string name="notif_channel_desc">Notifikasi asisten melayang</string>
+    <string name="bubble_desc">Asisten AI</string>
+
+    <!-- Floating assistant additions -->
+    <string name="float_stop">Hentikan permintaan</string>
+    <string name="float_summarize">Ringkas</string>
+    <string name="float_translate">Terjemahkan</string>
+    <string name="float_fix_grammar">Perbaiki tata bahasa</string>
+    <string name="float_export">Ekspor percakapan</string>
+    <string name="float_copy_all">Salin semua</string>
+    <string name="float_delete">Hapus bubble</string>
+    <string name="float_delete_desc">Hapus bubble melayang. Bisa diaktifkan kembali di pengaturan.</string>
+    <string name="float_stopped">Permintaan dihentikan</string>
+    <string name="float_exported">Percakapan dikirim ke clipboard</string>
+    <string name="float_export_empty">Belum ada percakapan untuk diekspor</string>
+    <string name="float_scroll_to_bottom">Ke pesan terakhir</string>
+    <string name="float_empty_input">Ketik atau tempel teks, lalu pilih aksi.</string>
+    <string name="float_status_live">live</string>
+    <string name="float_status_delayed">delayed</string>
+    <string name="float_status_error">error</string>
+    <string name="float_status_empty">offline</string>
+    <string name="float_drag_hint">Geser untuk memindah, sentuh untuk membuka</string>
+    <string name="float_copy_message">Salin pesan ini</string>
+    <string name="float_quick_actions">Aksi cepat</string>
+
+    <string name="keyboard_not_configured">Belum ada API key Enrai. Panel AI tidak akan berfungsi sampai API key diatur.</string>
+
+    <string name="compat_msg_keyboard_allowed">Keyboard terdaftar sebagai input method aktif.</string>
+    <string name="compat_msg_keyboard_blocked">Keyboard belum diaktifkan. Aktifkan di pengaturan sistem.</string>
+    <string name="compat_msg_overlay_allowed">Izin overlay aktif. Konfirmasi manual apakah bubble tampil pada aplikasi target.</string>
+    <string name="compat_msg_overlay_blocked">Izin overlay belum diberikan.</string>
+    <string name="compat_msg_ceb_inconclusive">Tidak dapat menguji CEB secara otomatis. Lakukan pengujian manual pada sesi resmi dan catat hasilnya.</string>
+    <string name="compat_msg_ceb_manual_allowed">Pengguna mengonfirmasi fitur tampil normal pada sesi CEB resmi.</string>
+    <string name="compat_msg_ceb_manual_blocked">Pengguna mengonfirmasi fitur diblokir oleh CEB pada sesi resmi. Tidak ada bypass yang dilakukan.</string>
+</resources>

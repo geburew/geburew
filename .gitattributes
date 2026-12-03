@@ -1,0 +1,14 @@
+# Normalize line endings so the repo behaves the same on Windows, macOS, Linux.
+* text=auto eol=lf
+
+# Gradle wrapper and scripts must keep LF, otherwise they break on Unix CI.
+gradlew      text eol=lf
+*.bat        text eol=crlf
+
+# Binary files — never touch.
+*.jar binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.jks binary
+*.keystore binary

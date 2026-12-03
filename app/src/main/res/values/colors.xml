@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_primary">#101114</color>
+    <color name="bg_surface">#191B20</color>
+    <color name="bg_key">#292C33</color>
+    <color name="bg_key_special">#383C45</color>
+    <color name="bg_ai_panel">#20232A</color>
+    <color name="bg_bubble">#191B20</color>
+
+    <color name="accent">#A6FF4D</color>
+    <color name="accent_dark">#7CCB35</color>
+    <color name="accent_soft">#33A6FF4D</color>
+    <color name="bubble_grad_start">#2E3138</color>
+    <color name="bubble_grad_end">#15171B</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A0A4AE</color>
+    <color name="error">#FF5B65</color>
+    <color name="success">#4DE1A0</color>
+
+    <color name="divider">#26292F</color>
+    <color name="card_stroke">#26292F</color>
+    <color name="ripple">#33FFFFFF</color>
+    <color name="danger_zone">#33FF5B65</color>
+</resources>

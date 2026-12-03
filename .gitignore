@@ -1,0 +1,32 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Android
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing (never commit keystores or passwords)
+*.jks
+*.keystore
+keystore.properties
+secret.properties
+
+# Secrets / env — protect every variant, keep only the empty example
+.env
+.env.*
+!.env.example
+*.apk.idsig
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
