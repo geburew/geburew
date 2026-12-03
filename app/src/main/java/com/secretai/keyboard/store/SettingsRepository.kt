@@ -193,7 +193,7 @@ class SettingsRepository(private val context: Context) {
         const val DEFAULT_SUGGESTIONS = true
         const val DEFAULT_AUTOCORRECT = false
         const val DEFAULT_GESTURE = true
-        const val DEFAULT_GESTURE_TIMEOUT_MS = 250
+        const val DEFAULT_GESTURE_TIMEOUT_MS = 350
         const val MIN_GESTURE_TIMEOUT = 120
         const val MAX_GESTURE_TIMEOUT = 500
         const val DEFAULT_LANGUAGE = "id"

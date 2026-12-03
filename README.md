@@ -11,7 +11,7 @@ Papan ketik (keyboard) Android **native** yang punya asisten AI rahasia. Semua f
 | Fitur | Keterangan |
 | --- | --- |
 | 🖮 Papan ketik nyata | Memakai `InputMethodService` asli Android, bukan demo. Punya layout huruf, simbol, angka, telepon, dan emoji. |
-| 🤫 Gestur rahasia A + I | Tekan **A dan I bersamaan** untuk membuka / menutup panel AI. Kedua huruf itu *tidak* ikut terketik. |
+| 🤫 Ketuk spasi dua kali | **Ketuk spasi dua kali cepat** untuk membuka / menutup panel AI. Lebih andal daripada gestur dua jari; ketukan spasi biasa tetap mengetik spasi normal. |
 | ✨ Panel AI di keyboard | Bertanya langsung ke Enrai tanpa membuka aplikasi lain. Punya status CLOSED / OPEN / LOADING / ERROR. |
 | 🫧 Asisten melayang | Bubble bisa digeser, ada panel chat, bisa dicopy. Berjalan sebagai *foreground service* (ada notifikasi). |
 | 🔐 Keamanan | API key disimpan **terenkripsi** (Android Keystore, AES/GCM). Tidak ada di kode, tidak di build, tidak di repo, tidak di APK. |
@@ -81,21 +81,22 @@ Untuk kemudahan saat mengembangkan di komputermu, kamu bisa menaruh key di file 
 
 ---
 
-## Cara memakai gestur A + I
+## Cara memakai ketukan spasi ganda
 
 1. Aktifkan keyboard Secret AI Keyboard.
 2. Buka aplikasi apa pun yang punya kolom teks (mis. WhatsApp, Notes).
-3. **Tekan huruf A dan I secara bersamaan** (dua jari, urutan bebas — A dulu atau I dulu sama saja, selama masih dalam batas waktu).
+3. **Ketuk tombol spasi dua kali dengan cepat** (satu jari).
 4. Panel AI muncul di atas keyboard.
 5. Ketik pertanyaan, kirim. Jawaban Enrai muncul di panel.
-6. Tekan **A + I lagi** untuk menutup panel.
+6. **Ketuk spasi dua kali lagi** untuk menutup panel.
 
-Aturan gestur:
+Aturan:
 
-- Kalau hanya **A** atau hanya **I** yang ditekan (tidak bersamaan), huruf itu tetap diketik seperti biasa.
-- Kalau jari dilepas salah satu lalu ditekan lagi sementara jari lain masih menekan, itu dianggap **tekanan baru** dan tetap mengetik huruf — tidak salah membuka panel.
-- Batas waktu antar-tekanan bisa diatur di **Pengaturan → Keyboard → Batas waktu gesture** (120–500 ms, default 250 ms).
-- Di **kolom password / PIN**, gestur A + I **tidak berfungsi** dan panel AI tidak bisa dibuka.
+- Ketukan spasi **pertama** tetap mengetik spasi seperti biasa (tidak ada jeda).
+- Hanya ketukan spasi **kedua dalam jendela waktu** yang membuka panel, dan spasi pertama otomatis dibatalkan agar tidak ada spasi nyasar di kolom teks.
+- Ketik huruf lain di antara dua ketukan akan membatalkan, jadi menulis "a b" tidak salah membuka panel.
+- Jendela antar-ketukan bisa diatur di **Pengaturan → Keyboard → Jarak antar-ketukan spasi** (120–500 ms, default 350 ms).
+- Di **kolom password / PIN**, panel AI **tidak bisa dibuka**.
 
 ---
 
@@ -208,7 +209,7 @@ app/src/main/java/com/secretai/keyboard/
   ai/          → Panel AI, controller, repository (Enrai), aksi cepat
   compatibility/ → Uji kompatibilitas transparan (CEB)
   floating/    → Bubble melayang + panel + foreground service + boot receiver
-  keyboard/    → InputMethodService, layout, gesture A+I
+  keyboard/    → InputMethodService, layout, double-space trigger
   network/     → Klien Enrai (OkHttp + kotlinx-serialization)
   security/    → Android Keystore (AES/GCM) untuk API key
   settings/    → Layar pengaturan

@@ -58,7 +58,15 @@ class SecretKeyboardService : InputMethodService() {
         rootView.orientation = LinearLayout.VERTICAL
         rootView.setBackgroundColor(0xFF101114.toInt())
 
-        val panel = AIPanelView(this)
+        val panel = try {
+            AIPanelView(this)
+        } catch (e: Exception) {
+            // The AI panel layout uses Material theme attributes. If anything about
+            // the host context/theme breaks inflation, fall back to a hidden stub
+            // rather than crashing the whole keyboard.
+            android.util.Log.e("SecretAIKeyboard", "AI panel inflate failed", e)
+            AIPanelView(android.view.ContextThemeWrapper(this, R.style.Theme_SecretAIKeyboard))
+        }
         panel.visibility = View.GONE
         panelView = panel
         rootView.addView(panel, LinearLayout.LayoutParams(
@@ -119,7 +127,7 @@ class SecretKeyboardService : InputMethodService() {
         }
     }
 
-    /** A + I secret gesture. This is the primary AI toggle. */
+    /** Quick double-tap of SPACE. This is the primary AI toggle. */
     private fun onGestureTriggered() {
         if (!prefs.gestureEnabled) return
         if (!controller.aiAllowed()) return

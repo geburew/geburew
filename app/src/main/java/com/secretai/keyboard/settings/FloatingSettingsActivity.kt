@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.secretai.keyboard.R
@@ -85,7 +86,15 @@ class FloatingSettingsActivity : AppCompatActivity() {
             requestOverlayPermission()
             return
         }
-        FloatingController.start(this)
+        // If the system refuses to start the overlay service, revert the switch so
+        // the UI never shows "on" while nothing is running.
+        val started = FloatingController.start(this)
+        if (!started) {
+            Toast.makeText(this, getString(R.string.floating_service_required), Toast.LENGTH_LONG)
+                .show()
+            binding.swEnableFloating.isChecked = false
+            lifecycleScope.launch { settings.setFloatingEnabled(false) }
+        }
     }
 
     private fun disableFloating() {

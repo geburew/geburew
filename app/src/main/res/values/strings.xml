@@ -67,8 +67,8 @@
     <string name="language_en">English</string>
     <string name="suggestions_label">Saran kata</string>
     <string name="autocorrect_label">Autocorrect</string>
-    <string name="gesture_label">Gesture A + I</string>
-    <string name="gesture_timeout_label">Batas waktu gesture (ms)</string>
+    <string name="gesture_label">Ketuk spasi dua kali (buka AI)</string>
+    <string name="gesture_timeout_label">Jarak antar-ketukan spasi (ms)</string>
     <string name="height_value_small">Kompak</string>
     <string name="height_value_medium">Normal</string>
     <string name="height_value_large">Tinggi</string>

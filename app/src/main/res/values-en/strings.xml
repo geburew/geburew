@@ -64,8 +64,8 @@
     <string name="language_en">English</string>
     <string name="suggestions_label">Word suggestions</string>
     <string name="autocorrect_label">Autocorrect</string>
-    <string name="gesture_label">A + I gesture</string>
-    <string name="gesture_timeout_label">Gesture timeout (ms)</string>
+    <string name="gesture_label">Double-tap space (opens AI)</string>
+    <string name="gesture_timeout_label">Double-tap window (ms)</string>
     <string name="height_value_small">Compact</string>
     <string name="height_value_medium">Normal</string>
     <string name="height_value_large">Tall</string>

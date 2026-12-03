@@ -18,8 +18,9 @@ import androidx.core.content.ContextCompat
  * Touch policy:
  * - A letter/symbol is committed on ACTION_UP only when the finger releases
  *   over the key (slide-off cancels the press, like a normal keyboard).
- * - The secret A + I gesture is intercepted before any character is
- *   committed, so no stray "a"/"i" ever reaches the target app.
+ * - A quick double-tap of SPACE toggles the AI panel. The first space commits
+ *   normally; the completing second space is not committed and the first is
+ *   undone, so no stray space reaches the target app.
  * - Backspace repeats while held after a short delay.
  */
 class KeyboardView @JvmOverloads constructor(
@@ -36,12 +37,15 @@ class KeyboardView @JvmOverloads constructor(
 
     private val keyRects = mutableMapOf<Key, RectF>()
     private val pressedPointers = mutableMapOf<Int, Key>()
-    private val consumedPointers = mutableSetOf<Int>()
     private val pressedKeys = mutableSetOf<Key>()
 
-    private val gestureDetector = SecretGestureDetector(
-        timeoutMs = { prefs.gestureTimeoutMs.toLong() },
-        onTriggered = { onGestureTriggered?.invoke() }
+    // The AI panel opens on a quick double-tap of SPACE. A single space commits
+    // normally, so normal typing is unaffected. The detector is kept pure: it
+    // reports completion via its return value, and the trigger is fired exactly
+    // once from handleUp (never via the callback, or it would toggle twice).
+    private val doubleSpaceDetector = DoubleSpaceDetector(
+        windowMs = { prefs.gestureTimeoutMs.toLong() },
+        onTriggered = { /* handled by the return value in handleUp */ }
     )
 
     private val gapPx = dp(6f)
@@ -75,7 +79,7 @@ class KeyboardView @JvmOverloads constructor(
 
     fun setGestureEnabled(enabled: Boolean) {
         prefs = prefs.copy(gestureEnabled = enabled)
-        if (!enabled) gestureDetector.reset()
+        if (!enabled) doubleSpaceDetector.reset()
     }
 
     // ---- Measurement ------------------------------------------------------
@@ -130,6 +134,7 @@ class KeyboardView @JvmOverloads constructor(
     // ---- Touch ------------------------------------------------------------
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        lastEventTime = event.eventTime
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> handleDown(
                 event.getPointerId(0), event.getX(0), event.getY(0), event.eventTime
@@ -152,13 +157,7 @@ class KeyboardView @JvmOverloads constructor(
         val key = findKey(x, y) ?: return
         pressedPointers[pointerId] = key
         pressedKeys.add(key)
-
-        if (isAIKey(key) && prefs.gestureEnabled) {
-            val consumed = gestureDetector.onPointerDown(
-                pointerId, isAKey(key), isIKey(key), eventTime
-            )
-            if (consumed) consumedPointers.add(pointerId)
-        }
+        lastEventTime = eventTime
 
         if (key.type == KeyType.BACKSPACE) {
             scheduleRepeat(key)
@@ -171,27 +170,34 @@ class KeyboardView @JvmOverloads constructor(
         pressedKeys.remove(key)
         stopRepeat()
 
-        if (isAIKey(key) && prefs.gestureEnabled) {
-            val consumed = gestureDetector.onPointerUp(pointerId, isAKey(key), isIKey(key))
-            if (consumed) {
-                consumedPointers.remove(pointerId)
-                invalidate()
-                return
-            }
-        }
-
         if (!cancelled && keyRects[key]?.let { containsLoose(it, x, y) } == true) {
-            onKey?.invoke(key)
+            if (key.type == KeyType.SPACE && prefs.gestureEnabled) {
+                val completed = doubleSpaceDetector.onSpacePress(lastEventTime)
+                if (completed) {
+                    // Undo the FIRST space (it already committed) so the double-tap
+                    // leaves no stray space, THEN fire the AI toggle. Undo must run
+                    // first: onGestureTriggered hides this view, and the controller
+                    // (not the view) performs the backspace via InputConnection.
+                    onKey?.invoke(Key("back", type = KeyType.BACKSPACE))
+                    onGestureTriggered?.invoke()
+                } else {
+                    onKey?.invoke(key)
+                }
+            } else {
+                onKey?.invoke(key)
+                doubleSpaceDetector.onOtherKey() // non-space cancels any primed space
+            }
         }
         invalidate()
     }
 
+    private var lastEventTime: Long = 0L
+
     private fun handleCancel() {
         pressedPointers.clear()
         pressedKeys.clear()
-        consumedPointers.clear()
         stopRepeat()
-        gestureDetector.onCancel()
+        doubleSpaceDetector.reset()
         invalidate()
     }
 
@@ -203,14 +209,6 @@ class KeyboardView @JvmOverloads constructor(
         return rect.left - expand <= x && x <= rect.right + expand &&
             rect.top - expand <= y && y <= rect.bottom + expand
     }
-
-    private fun isAIKey(key: Key): Boolean = isAKey(key) || isIKey(key)
-
-    private fun isAKey(key: Key): Boolean =
-        key.type == KeyType.LETTER && key.output.equals("a", ignoreCase = true)
-
-    private fun isIKey(key: Key): Boolean =
-        key.type == KeyType.LETTER && key.output.equals("i", ignoreCase = true)
 
     // ---- Repeat -----------------------------------------------------------
 

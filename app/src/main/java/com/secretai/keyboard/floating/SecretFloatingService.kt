@@ -17,6 +17,7 @@ import android.graphics.PixelFormat
 import android.os.Build
 import android.os.IBinder
 import android.provider.Settings
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.VelocityTracker
@@ -158,7 +159,17 @@ class SecretFloatingService : Service() {
 
         b.view.setOnTouchListener { v, event -> handleBubbleTouch(b, v, event) }
 
-        windowManager.addView(b.view, params)
+        // addView can throw even when canDrawOverlays() is true: some OEMs
+        // (MIUI, One UI) block background overlay draws or revoke the token
+        // while we are starting. Crashing the whole service here is what used
+        // to make the bubble "never appear" + force close.
+        val added = runCatching { windowManager.addView(b.view, params) }.isSuccess
+        if (!added) {
+            Toast.makeText(this, getString(R.string.floating_service_required), Toast.LENGTH_LONG)
+                .show()
+            stopSelf()
+            return
+        }
         bubble = b
         bubbleParams = params
         scope.launch {
@@ -295,7 +306,16 @@ class SecretFloatingService : Service() {
         if (!canDrawOverlays()) return
         if (panel != null) return
 
-        val p = FloatingPanel(this)
+        // The panel layout uses ?attr/... theme attributes. A bare Service context
+        // has no Material theme, so inflating with it throws InflateException.
+        // Wrapping in the app theme fixes the crash when opening the panel.
+        val themed = ContextThemeWrapper(this, R.style.Theme_SecretAIKeyboard)
+        val p = runCatching { FloatingPanel(themed) }.getOrElse {
+            // Never let a layout problem take the whole service (and the bubble)
+            // down in flames.
+            Toast.makeText(this, getString(R.string.ai_error_generic), Toast.LENGTH_SHORT).show()
+            return
+        }
         p.onSend = ::send
         p.onStop = ::cancelRequest
         p.onMinimize = { hidePanel() }
