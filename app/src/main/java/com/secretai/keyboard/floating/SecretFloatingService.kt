@@ -333,7 +333,7 @@ class SecretFloatingService : Service() {
         panel = p
         panelParams = params
 
-        p.scrollView().setOnScrollChangeListener { _, _, _, _ ->
+        p.scrollView().setOnScrollChangeListener { _, _, _, _, _ ->
             p.updateScrollButton()
         }
         p.render(loading, errorMessage, history)
