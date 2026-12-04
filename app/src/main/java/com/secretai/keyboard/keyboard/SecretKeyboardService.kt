@@ -8,6 +8,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.widget.LinearLayout
+import com.secretai.keyboard.R
 import com.secretai.keyboard.ai.AIController
 import com.secretai.keyboard.ai.AIPanelView
 import com.secretai.keyboard.ai.PanelStatus
